@@ -1,11 +1,13 @@
 package com.web.francoraguza_dwes_proyecto.repository;
 
 import com.web.francoraguza_dwes_proyecto.model.Battle;
+import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+@Repository
 public class BattleRepositoryImpl implements BattleRepository{
 
     private List<Battle> battleList= new ArrayList<Battle>();

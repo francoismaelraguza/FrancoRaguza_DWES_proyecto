@@ -1,10 +1,12 @@
 package com.web.francoraguza_dwes_proyecto.controller;
 
+import com.web.francoraguza_dwes_proyecto.dto.BattleDTO;
 import com.web.francoraguza_dwes_proyecto.dto.PokemonDTO;
 import com.web.francoraguza_dwes_proyecto.dto.TrainerDTO;
 import com.web.francoraguza_dwes_proyecto.model.Pokemon;
 import com.web.francoraguza_dwes_proyecto.model.Trainer;
 import com.web.francoraguza_dwes_proyecto.repository.PokemonRepositoryImpl;
+import com.web.francoraguza_dwes_proyecto.service.BattleService;
 import com.web.francoraguza_dwes_proyecto.service.PokemonService;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
@@ -18,12 +20,13 @@ import java.util.List;
 @Controller
 public class WebController {
     PokemonService pokemonService;
-
-    public WebController(PokemonService pokemonService) {
-        this.pokemonService = pokemonService;
-    }
-
+    BattleService battleService;
     public Trainer trainerActual;
+
+    public WebController(PokemonService pokemonService, BattleService battleService) {
+        this.pokemonService = pokemonService;
+        this.battleService = battleService;
+    }
 
     @GetMapping("/")
     public String inicio(Model model) {
@@ -54,9 +57,15 @@ public class WebController {
     }
 
     @PostMapping("/battle")
-    public String batalla(@RequestParam("pokemon") String name, Model model){
-      //  PokemonDTO pokemonDTO = pokemonService.buscarBatalla(name);
-        return "redirect:/pokemons";
+    public String batalla(@RequestParam("pokemon") String name){
+        BattleDTO battleDTO = battleService.iniciarBatalla(name);
+        return "redirect:/battle/" + battleDTO.getId();
+    }
+
+    @GetMapping("/battle/{id}")
+    public String enviarBatalla(@PathVariable Long id, Model model){
+        model.addAttribute("battle", battleService.buscarPorId(id));
+        return "batalla";
     }
 
 }

@@ -10,4 +10,9 @@ public class GlobalManagerExeption {
         return "notfound";
     }
 
+    @ExceptionHandler(BattleNotFound.class)
+    public String battleNotFound(BattleNotFound ex){
+        return "notfound";
+    }
+
 }

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div th:replace="~{layout :: header('batalla')}"></div>
+<main>
+    <p th:text="${battle.time}"></p>
+    <section class="arena">
+        <div class="rival">
+            <div class="barrahp">
+                <p th:text="${battle.pokemonRival.name}"></p>
+                <progress th:value="${battle.hpRival}"></progress>
+            </div>
+            <img th:src="${battle.pokemonRival.sprites.front_default}" th:alt="${battle.pokemonRival.name}">
+
+        </div>
+        <div class="miPokemon">
+            <div class="barrahp">
+                <p th:text="${battle.pokemonTrainer.name}"></p>
+                <progress th:value="${battle.hpTrainer}"></progress>
+            </div>
+            <img th:src="${battle.pokemonTrainer.sprites.back_default}" th:alt="${battle.pokemonTrainer.name}">
+            <div class="movimientos">
+                <ul class="move">
+                    <li th:each="move : ${battle.pokemonTrainer.moves}">
+                        <a th:text="${move.name}">nombre</a>
+                        <p class="tipo" th:classappend="'tipo-' + ${move.type}" th:text="${move.type}">tipo</p>
+                        <p th:text="'Potencia ' + ${move.power}">Pot.</p>
+                        <p th:text="'Precision ' + (${move.accuracy} ?: '-')">Prec.</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    </section>
+</main>
+<div th:replace="~{layout :: footer}"></div>
+</body>
+</html>
