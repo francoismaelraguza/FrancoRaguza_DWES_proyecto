@@ -5,17 +5,17 @@ import java.util.List;
 
 public class Pokemon {
     private int height;
-    private int id;
+    private Long id;
     private String name;
     private List<Stat> stats;
     private Sprites sprites;
     private ArrayList<String> types;
     private int weight;
-    private ArrayList<Move> moves;
+    private List<Move> moves;
 
-    Pokemon(){}
+    public Pokemon(){}
 
-    public Pokemon(int height, int id, String name, List<Stat> stats, Sprites sprites, ArrayList<String> types, int weight, ArrayList<Move> moves) {
+    public Pokemon(int height, Long id, String name, List<Stat> stats, Sprites sprites, ArrayList<String> types, int weight, List<Move> moves) {
         this.height = height;
         this.id = id;
         this.name = name;
@@ -51,11 +51,11 @@ public class Pokemon {
         this.height = height;
     }
 
-    public int getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -75,11 +75,11 @@ public class Pokemon {
         this.types = types;
     }
 
-    public ArrayList<Move> getMoves() {
+    public List<Move> getMoves() {
         return moves;
     }
 
-    public void setMoves(ArrayList<Move> moves) {
+    public void setMoves(List<Move> moves) {
         this.moves = moves;
     }
 

@@ -14,7 +14,10 @@
     <div class="cuadro-dialogo">
         <p>¡Oh, no!</p>
         <p>¡El POKéMON se ha escapado!</p>
-        <a class="boton-notfound" th:href="@{/pokemons}">Volver</a>
+        <div class="mensaje-error" >
+            <p th:text="${error}"></p>
+        </div>
+        <a class="boton-error" th:href="@{/pokemons}">Volver</a>
     </div>
 </main>
 <div th:replace="~{layout :: footer}"></div>

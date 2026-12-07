@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="s" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
 
@@ -11,9 +11,11 @@
         <img th:src="@{/img/pokeball.svg.webp}" alt="pokelogo">
     </div>
     <nav>
-        <a th:href="@{/}"
-           th:classappend="${paginaActiva == 'inicio'} ? 'activo'">Inicio</a>
-
+        <ul class="listaEnlaces">
+            <li><a th:href="@{/}"
+           th:classappend="${paginaActiva == 'inicio'} ? 'activo'">Inicio</a></li>
+            <li><a th:href="@{/pokemons}" th:if="${paginaActiva == 'batalla'}">Lista de Pokemons</a></li>
+        </ul>
     </nav>
 </header>
 

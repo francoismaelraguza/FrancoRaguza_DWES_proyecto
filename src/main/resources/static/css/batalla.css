@@ -1,0 +1,358 @@
+/* =====================================================================
+   batalla.css  ·  Fase 2
+   Se carga DESPUÉS de styles.css y reutiliza sus variables (:root),
+   la "caja" (borde oro + marco claro) y los colores de tipo.
+   Cubre: selección en /pokemons, página de batalla y páginas de error
+   (notSelected, battleNotFound y el botón .boton-error de notfound).
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. SELECCIÓN DE POKÉMON  (pokemon.html)
+   ===================================================================== */
+
+main.lista {
+    width: min(1000px, calc(100% - 2rem));
+}
+
+/* El form ocupa todo el listado: cuadrícula de tarjetas + botón al final */
+.cuadricula form {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 1.25rem;
+}
+
+.cuadricula .tarjeta img {
+    width: 100%;
+    max-width: 150px;
+    height: auto;
+    aspect-ratio: 1;
+}
+
+/* El radio se oculta pero sigue siendo accesible (teclado y "required") */
+.tarjeta input[type="radio"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.tarjeta label {
+    display: block;
+    cursor: pointer;
+}
+
+.tarjeta label:hover img {
+    border-color: var(--amarillo);
+}
+
+/* Tarjeta elegida: marco amarillo y un poco elevada */
+.tarjeta:has(input[type="radio"]:checked) {
+    border-color: var(--amarillo);
+    transform: translateY(-6px);
+    box-shadow: inset 0 0 0 4px var(--marco),
+                0 0 0 4px rgba(255, 203, 5, 0.45),
+                0 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.tarjeta:has(input[type="radio"]:checked) img {
+    border-color: var(--amarillo);
+}
+
+.tarjeta:has(input[type="radio"]:checked) h2 {
+    color: var(--amarillo);
+}
+
+/* Navegación con teclado */
+.tarjeta:has(input[type="radio"]:focus-visible) {
+    outline: 4px dashed var(--amarillo);
+    outline-offset: 4px;
+}
+
+/* Botón "Elegir Pokémon": ocupa toda la fila y queda centrado debajo */
+.cuadricula form button {
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-top: 0.5rem;
+}
+
+
+/* =====================================================================
+   2. PÁGINA DE BATALLA  (batalla.html)
+   El <body> no tiene clase: se detecta por la presencia de .arena
+   ===================================================================== */
+
+body:has(.arena) {
+    background: #4fbf8a url("../img/fondoBatalla.jpg") center / cover no-repeat fixed;
+}
+
+/* El <main> deja de ser una caja: la arena se ve sobre el fondo */
+main:has(.arena) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: flex-start;
+    gap: 0.75rem 1rem;
+    width: min(900px, calc(100% - 2rem));
+    padding: 1rem 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* Etiquetas de "Batalla #id" y fecha */
+main:has(.arena) > p {
+    margin: 0;
+    padding: 0.4rem 1rem;
+    background: var(--caja);
+    border: 4px solid var(--oro);
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 3px var(--marco);
+    font-size: 0.7rem;
+    line-height: 1.6;
+}
+
+/* --- Arena: rival arriba a la derecha, tu Pokémon abajo a la izquierda --- */
+.arena {
+    flex: 0 0 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+        "rival-hp  rival-img"
+        "mi-img    mi-hp"
+        "movs      movs";
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 0.5rem;
+}
+
+/* .rival y .miPokemon solo agrupan: sus hijos se colocan en la rejilla */
+.rival,
+.miPokemon {
+    display: contents;
+}
+
+.rival > .barrahp     { grid-area: rival-hp; }
+.rival > img          { grid-area: rival-img; }
+.miPokemon > img      { grid-area: mi-img; }
+.miPokemon > .barrahp { grid-area: mi-hp; }
+.miPokemon > .movimientos { grid-area: movs; }
+
+/* Sprites con una sombra elíptica en el suelo */
+.arena img {
+    justify-self: center;
+    display: block;
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    background: radial-gradient(ellipse at 50% 92%,
+                rgba(0, 0, 0, 0.28) 0 38%, transparent 40%);
+}
+
+/* Tu Pokémon va "más cerca": más grande */
+.miPokemon > img {
+    width: 210px;
+    height: 210px;
+}
+
+/* --- Caja de vida --- */
+.barrahp {
+    width: 100%;
+    max-width: 320px;
+    padding: 0.75rem 1rem;
+    background: var(--caja);
+    border: 4px solid var(--oro);
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 3px var(--marco),
+                0 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.rival > .barrahp {
+    justify-self: start;
+}
+
+.miPokemon > .barrahp {
+    justify-self: end;
+}
+
+.barrahp p {
+    margin: 0;
+    font-size: 0.8rem;
+    text-transform: capitalize;
+}
+
+.barrahp span {
+    display: block;
+    font-size: 0.65rem;
+    line-height: 1.6;
+}
+
+.barrahp progress {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 14px;
+    margin: 0.5rem 0;
+    background: #1b2f33;
+    border: 2px solid var(--marco);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.barrahp progress::-webkit-progress-bar {
+    background: #1b2f33;
+}
+
+.barrahp progress::-webkit-progress-value {
+    background: var(--verde-barra);
+}
+
+.barrahp progress::-moz-progress-bar {
+    background: var(--verde-barra);
+}
+
+/* --- Menú de movimientos: 4 opciones en cuadrícula 2x2 --- */
+.movimientos {
+    padding: 1rem;
+    background: var(--caja);
+    border: 6px solid var(--oro);
+    border-radius: 10px;
+    box-shadow: inset 0 0 0 4px var(--marco),
+                0 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.movimientos ul.move {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+.movimientos ul.move li {
+    padding: 0.6rem 0.9rem;
+    background: var(--caja-oscura);
+    border: 3px solid var(--oro);
+    border-radius: 6px;
+}
+
+.movimientos ul.move li:hover {
+    border-color: var(--amarillo);
+}
+
+.movimientos ul.move li p {
+    margin: 0;
+}
+
+/* --- Botón "Volver" --- */
+main:has(.arena) .boton-volver {
+    margin: 0.5rem auto 0;
+    padding: 0;
+}
+
+main:has(.arena) .boton-volver a {
+    display: block;
+    padding: 0.75rem 1.2rem;
+}
+
+
+/* =====================================================================
+   3. PÁGINAS DE ERROR  (notSelected, battleNotFound, notfound)
+   Misma composición que notfound: cuadro de diálogo abajo, estilo batalla
+   ===================================================================== */
+
+body.notSelected-body {
+    background: #4fbf8a url("../img/elegirinicial.png") center / cover no-repeat fixed;
+}
+
+body.battleNotFound-body {
+    background: #4fbf8a url("../img/torrebatalla.webp") center / cover no-repeat fixed;
+}
+
+main.notSelected,
+main.battleNotFound {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    width: 100%;
+    margin: 0;
+    padding: 2rem 1rem;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.cuadro-dialogo .mensaje-error {
+    margin-top: 1rem;
+}
+
+.cuadro-dialogo .mensaje-error p {
+    font-size: 0.75rem;
+    line-height: 1.8;
+}
+
+/* Botón "Volver" dentro del cuadro: abajo a la derecha, con flecha al pasar */
+.boton-error {
+    position: absolute;
+    right: 1.5rem;
+    bottom: 1.25rem;
+    font-size: 0.8rem;
+}
+
+.boton-error::before {
+    content: "▶ ";
+    visibility: hidden;
+}
+
+.boton-error:hover {
+    color: var(--amarillo);
+}
+
+.boton-error:hover::before {
+    visibility: visible;
+}
+
+
+/* =====================================================================
+   4. RESPONSIVE
+   ===================================================================== */
+
+@media (max-width: 600px) {
+    .cuadricula form {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 1rem;
+    }
+
+    /* Arena en una columna: rival, tu Pokémon, movimientos */
+    .arena {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "rival-hp"
+            "rival-img"
+            "mi-img"
+            "mi-hp"
+            "movs";
+    }
+
+    .rival > .barrahp,
+    .miPokemon > .barrahp {
+        justify-self: center;
+    }
+
+    .miPokemon > img {
+        width: 170px;
+        height: 170px;
+    }
+
+    .movimientos ul.move {
+        grid-template-columns: 1fr;
+    }
+
+    .cuadro-dialogo {
+        padding: 1.25rem 1.25rem 4rem;
+    }
+}

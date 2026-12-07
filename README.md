@@ -17,11 +17,14 @@ Pokémon es propiedad de Nintendo, Creatures Inc. y GAME FREAK. Proyecto de fan 
 | GET | `/pokemons` | Lista todos los Pokémon | Página (`pokemon`) |
 | GET | `/pokemons/{id}` | Ficha detallada del Pokémon con ese id | Página (`detallePokemon`) si existe; redirección a `/notfound` si no |
 | GET | `/notfound` | Aviso de Pokémon no encontrado | Página (`notfound`) |
+| POST    | `/battle`           | Selecciona el Pokémon para la batalla                               | Si es invalido: página (`notSelected`) si no tiene nombre o esta en blanco y (´notFound´) si el nombre no existe. Si es válido: redirección a `/battle`                    |
+| GET    | `/battle/{id}`            | Batalla contra un rival aleatorio                               | Página (`batalla`)                    |
 
 ---
 ## <img src="src/main/resources/static/img/pokeball.svg.webp" width="24" height="24" alt="Poké Ball"> Features
 - features/fase1
+- feature/fase2
 
 ---
 ## <img src="src/main/resources/static/img/pokeball.svg.webp" width="24" height="24" alt="Poké Ball"> Versión
-Version: **v1.0.0**
+Version: **v2.0.0**

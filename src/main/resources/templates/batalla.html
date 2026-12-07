@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokédex</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+    <link rel="stylesheet" th:href="@{/css/batalla.css}">
+</head>
+<body>
+<div th:replace="~{layout :: header('batalla')}"></div>
+<main>
+    <p>Batalla #<span th:text="${battle.id}">1</span></p>
+    <p th:text="${#temporals.format(battle.time, 'dd/MM/yyyy HH:mm')}">16/11/2026 01:59</p>
+    <section class="arena">
+        <div class="rival">
+            <div class="barrahp">
+                <p th:text="${battle.pokemonRival.name}"></p>
+                <progress th:value="${battle.hpRival}" th:max="${battle.hpRival}"></progress>
+                <span th:text="'Vida: ' + ${battle.hpRival}">Vida</span>
+            </div>
+            <img th:src="${battle.pokemonRival.sprites.front_default}" th:alt="${battle.pokemonRival.name}">
+
+        </div>
+        <div class="miPokemon">
+            <div class="barrahp">
+                <p th:text="${battle.pokemonTrainer.name}"></p>
+                <progress th:value="${battle.hpTrainer}" th:max="${battle.hpTrainer}"></progress>
+                <span th:text="'Vida: ' + ${battle.hpTrainer}">Vida</span>
+            </div>
+            <img th:src="${battle.pokemonTrainer.sprites.back_default}" th:alt="${battle.pokemonTrainer.name}">
+            <div class="movimientos">
+                <ul class="move">
+                    <li th:each="move : ${battle.movesTrainer}">
+                        <a th:text="${move.name}">nombre</a>
+                        <p class="tipo" th:classappend="'tipo-' + ${move.type}" th:text="${move.type}">tipo</p>
+                        <p th:text="'Potencia ' + ${move.power}">Pot.</p>
+                        <p th:text="'Precision ' + (${move.accuracy} ?: '-')">Prec.</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    </section>
+    <div class="boton-volver">
+        <a th:href="@{/pokemons}">Volver</a>
+    </div>
+</main>
+<div th:replace="~{layout :: footer}"></div>
+</body>
+</html>
