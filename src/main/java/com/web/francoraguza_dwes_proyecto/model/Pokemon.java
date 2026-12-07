@@ -11,11 +11,11 @@ public class Pokemon {
     private Sprites sprites;
     private ArrayList<String> types;
     private int weight;
-    private ArrayList<Move> moves;
+    private List<Move> moves;
 
     public Pokemon(){}
 
-    public Pokemon(int height, Long id, String name, List<Stat> stats, Sprites sprites, ArrayList<String> types, int weight, ArrayList<Move> moves) {
+    public Pokemon(int height, Long id, String name, List<Stat> stats, Sprites sprites, ArrayList<String> types, int weight, List<Move> moves) {
         this.height = height;
         this.id = id;
         this.name = name;
@@ -75,11 +75,11 @@ public class Pokemon {
         this.types = types;
     }
 
-    public ArrayList<Move> getMoves() {
+    public List<Move> getMoves() {
         return moves;
     }
 
-    public void setMoves(ArrayList<Move> moves) {
+    public void setMoves(List<Move> moves) {
         this.moves = moves;
     }
 

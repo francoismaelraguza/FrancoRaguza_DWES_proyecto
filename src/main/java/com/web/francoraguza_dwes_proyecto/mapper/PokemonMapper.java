@@ -3,6 +3,7 @@ package com.web.francoraguza_dwes_proyecto.mapper;
 import com.web.francoraguza_dwes_proyecto.dto.PokemonDTO;
 import com.web.francoraguza_dwes_proyecto.model.Pokemon;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public final class PokemonMapper {
@@ -11,9 +12,9 @@ public final class PokemonMapper {
         dto.setHeight(pokemon.getHeight());
         dto.setId(pokemon.getId());
         dto.setName(pokemon.getName());
-        dto.setStats(pokemon.getStats());
-        dto.setSprites(pokemon.getSprites());
-        dto.setMoves(pokemon.getMoves());
+        dto.setStats(StatMapper.toStatDTOList(pokemon.getStats()));
+        dto.setSprites(SpritesMapper.toSpritesDTO(pokemon.getSprites()));
+        dto.setMoves(MoveMapper.toMoveDTOList(pokemon.getMoves()));
         dto.setWeight(pokemon.getWeight());
         dto.setTypes(pokemon.getTypes());
         return dto;
@@ -24,9 +25,9 @@ public final class PokemonMapper {
         pokemon.setHeigth(dto.getHeight());
         pokemon.setId(dto.getId());
         pokemon.setName(dto.getName());
-        pokemon.setStats(dto.getStats());
-        pokemon.setSprites(dto.getSprites());
-        pokemon.setMoves(dto.getMoves());
+        pokemon.setStats(StatMapper.toStatList(dto.getStats()));
+        pokemon.setSprites(SpritesMapper.toSprites(dto.getSprites()));
+        pokemon.setMoves(MoveMapper.toMoveList(dto.getMoves()));
         pokemon.setWeight(dto.getWeight());
         pokemon.setTypes(dto.getTypes());
         return pokemon;

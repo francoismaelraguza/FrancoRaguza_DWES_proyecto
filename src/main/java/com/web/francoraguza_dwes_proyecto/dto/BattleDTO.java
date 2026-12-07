@@ -10,10 +10,10 @@ import java.util.List;
 public class BattleDTO {
     private Long id;
     private LocalDateTime time;
-    private Pokemon pokemonTrainer;
-    private Pokemon pokemonRival;
-    private List<Move> movesTrainer;
-    private List<Move> movesRival;
+    private PokemonDTO pokemonTrainer;
+    private PokemonDTO pokemonRival;
+    private List<MoveDTO> movesTrainer;
+    private List<MoveDTO> movesRival;
     private Long hpTrainer;
     private Long hpRival;
     private Estado estado;
@@ -37,35 +37,35 @@ public class BattleDTO {
         this.time = time;
     }
 
-    public Pokemon getPokemonTrainer() {
+    public PokemonDTO getPokemonTrainer() {
         return pokemonTrainer;
     }
 
-    public void setPokemonTrainer(Pokemon pokemonTrainer) {
+    public void setPokemonTrainer(PokemonDTO pokemonTrainer) {
         this.pokemonTrainer = pokemonTrainer;
     }
 
-    public Pokemon getPokemonRival() {
+    public PokemonDTO getPokemonRival() {
         return pokemonRival;
     }
 
-    public void setPokemonRival(Pokemon pokemonRival) {
+    public void setPokemonRival(PokemonDTO pokemonRival) {
         this.pokemonRival = pokemonRival;
     }
 
-    public List<Move> getMovesTrainer() {
+    public List<MoveDTO> getMovesTrainer() {
         return movesTrainer;
     }
 
-    public void setMovesTrainer(List<Move> movesTrainer) {
+    public void setMovesTrainer(List<MoveDTO> movesTrainer) {
         this.movesTrainer = movesTrainer;
     }
 
-    public List<Move> getMovesRival() {
+    public List<MoveDTO> getMovesRival() {
         return movesRival;
     }
 
-    public void setMovesRival(List<Move> movesRival) {
+    public void setMovesRival(List<MoveDTO> movesRival) {
         this.movesRival = movesRival;
     }
 

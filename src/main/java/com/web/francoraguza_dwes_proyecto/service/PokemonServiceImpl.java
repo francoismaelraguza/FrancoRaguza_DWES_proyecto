@@ -1,9 +1,9 @@
 package com.web.francoraguza_dwes_proyecto.service;
 
-import com.web.francoraguza_dwes_proyecto.dto.BattleDTO;
 import com.web.francoraguza_dwes_proyecto.dto.PokemonDTO;
-import com.web.francoraguza_dwes_proyecto.exeption.EmptyExeption;
-import com.web.francoraguza_dwes_proyecto.exeption.PokemonNotFound;
+import com.web.francoraguza_dwes_proyecto.exception.EmptyExeption;
+import com.web.francoraguza_dwes_proyecto.exception.PokemonNotFound;
+import com.web.francoraguza_dwes_proyecto.exception.PokemonNotSelected;
 import com.web.francoraguza_dwes_proyecto.mapper.PokemonMapper;
 import com.web.francoraguza_dwes_proyecto.model.Pokemon;
 import com.web.francoraguza_dwes_proyecto.repository.PokemonRepository;
@@ -29,7 +29,7 @@ public class PokemonServiceImpl implements PokemonService {
     }
 
     @Override
-    public PokemonDTO buscarPorID(Long id) {
+    public PokemonDTO buscarPorId(Long id) {
         Pokemon pokemon = pokemonRepository.findById(id);
         if(pokemon == null){
             throw new PokemonNotFound("No exite un pokemon con el id: " + id);
@@ -39,9 +39,12 @@ public class PokemonServiceImpl implements PokemonService {
 
     @Override
     public PokemonDTO buscarPorNombre(String name){
+        if(name == null || name.isBlank()){
+            throw new PokemonNotSelected("Debes elegir un Pokemon");
+        }
         Pokemon pokemon = pokemonRepository.findByName(name);
         if(pokemon == null){
-            throw new PokemonNotFound("No exite un pokemon con el id: " + name);
+            throw new PokemonNotFound("No exite un pokemon con el nombre: " + name);
         }
         return PokemonMapper.toPokemonDTO(pokemon);
     }

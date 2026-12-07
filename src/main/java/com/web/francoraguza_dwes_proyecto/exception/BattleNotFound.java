@@ -1,4 +1,4 @@
-package com.web.francoraguza_dwes_proyecto.exeption;
+package com.web.francoraguza_dwes_proyecto.exception;
 
 public class BattleNotFound extends RuntimeException {
     public BattleNotFound(Long id) {

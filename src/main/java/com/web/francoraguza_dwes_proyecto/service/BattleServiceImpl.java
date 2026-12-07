@@ -1,9 +1,7 @@
 package com.web.francoraguza_dwes_proyecto.service;
 
 import com.web.francoraguza_dwes_proyecto.dto.BattleDTO;
-import com.web.francoraguza_dwes_proyecto.dto.PokemonDTO;
-import com.web.francoraguza_dwes_proyecto.exeption.BattleNotFound;
-import com.web.francoraguza_dwes_proyecto.exeption.PokemonNotFound;
+import com.web.francoraguza_dwes_proyecto.exception.BattleNotFound;
 import com.web.francoraguza_dwes_proyecto.mapper.BattleMapper;
 import com.web.francoraguza_dwes_proyecto.mapper.PokemonMapper;
 import com.web.francoraguza_dwes_proyecto.model.*;
@@ -26,12 +24,17 @@ public class BattleServiceImpl implements BattleService {
 
     @Override
     public BattleDTO iniciarBatalla(String name) {
+
+        Pokemon pokemonTrainer = PokemonMapper.toPokemon(pokemonService.buscarPorNombre(name));
+
+        Pokemon rival = rivalAlAzar();
+
         Battle battle = new Battle();
-        Pokemon pokemon = movesAlAzar(PokemonMapper.toPokemon(pokemonService.buscarPorNombre(name)));
-        Pokemon rival = movesAlAzar(rivalAlAzar());
-        battle.setPokemonTrainer(pokemon);
+        battle.setPokemonTrainer(pokemonTrainer);
         battle.setPokemonRival(rival);
-        battle.setHpTrainer((long) statHp(pokemon).getValue());
+        battle.setMovesTrainer(movesAlAzar(pokemonTrainer));
+        battle.setMovesRival(movesAlAzar(rival));
+        battle.setHpTrainer((long) statHp(pokemonTrainer).getValue());
         battle.setHpRival((long) statHp(rival).getValue());
         battle.setEstado(Estado.EN_CURSO);
         battle.setTime(LocalDateTime.now());
@@ -48,17 +51,16 @@ public class BattleServiceImpl implements BattleService {
 
     private Pokemon rivalAlAzar(){
         List<Pokemon>pokemonList = PokemonMapper.toPokemonList(pokemonService.listarTodos());
-        Pokemon rival = pokemonList.get((int) (Math.random()*(pokemonList.size()-1)));
+        Pokemon rival = pokemonList.get((int) (Math.random()*pokemonList.size()));
         return rival;
     }
 
-    private Pokemon movesAlAzar(Pokemon pokemon){
-        ArrayList<Move>moves = pokemon.getMoves();
+    private List<Move> movesAlAzar(Pokemon pokemon){
+        List<Move>moves = new ArrayList<>(pokemon.getMoves());
         while (moves.size() > 4){
-            moves.remove((int) (Math.random()*(moves.size()-1)));
+            moves.remove((int) (Math.random()*(moves.size())));
         }
-        pokemon.setMoves(moves);
-        return pokemon;
+        return moves;
     }
 
     private Stat statHp(Pokemon pokemon){

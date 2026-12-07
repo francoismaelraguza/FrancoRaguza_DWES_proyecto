@@ -12,11 +12,11 @@ public class PokemonDTO {
     private int height;
     private Long id;
     private String name;
-    private List<Stat> stats;
-    private Sprites sprites;
+    private List<StatDTO> stats;
+    private SpritesDTO sprites;
     private ArrayList<String> types;
     private int weight;
-    private ArrayList<Move> moves;
+    private List<MoveDTO> moves;
 
     public PokemonDTO(){};
 
@@ -44,19 +44,19 @@ public class PokemonDTO {
         this.name = name;
     }
 
-    public List<Stat> getStats() {
+    public List<StatDTO> getStats() {
         return stats;
     }
 
-    public void setStats(List<Stat> stats) {
+    public void setStats(List<StatDTO> stats) {
         this.stats = stats;
     }
 
-    public Sprites getSprites() {
+    public SpritesDTO getSprites() {
         return sprites;
     }
 
-    public void setSprites(Sprites sprites) {
+    public void setSprites(SpritesDTO sprites) {
         this.sprites = sprites;
     }
 
@@ -76,11 +76,11 @@ public class PokemonDTO {
         this.weight = weight;
     }
 
-    public ArrayList<Move> getMoves() {
+    public List<MoveDTO> getMoves() {
         return moves;
     }
 
-    public void setMoves(ArrayList<Move> moves) {
+    public void setMoves(List<MoveDTO> moves) {
         this.moves = moves;
     }
 

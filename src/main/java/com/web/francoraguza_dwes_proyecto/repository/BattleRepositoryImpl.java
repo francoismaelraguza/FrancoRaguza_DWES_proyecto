@@ -28,14 +28,17 @@ public class BattleRepositoryImpl implements BattleRepository{
         if(battle.getId() == null){
             battle.setId(lastId++);
             battleList.add(battle);
+            return battle;
         }else {
             for (int i=0; i<battleList.size(); i++){
                 if (battleList.get(i).getId().equals(battle.getId())){
                     battleList.set(i, battle);
+                    return battle;
                 }
             }
-            battleList.add(battle);
+
         }
+        battleList.add(battle);
         return battle;
     }
 
