@@ -21,7 +21,7 @@ public class GlobalManagerExeption {
     @ExceptionHandler(BattleNotFound.class)
     public String battleNotFound(BattleNotFound ex, Model model) {
         model.addAttribute("error", ex.getMessage());
-        return "notfound";
+        return "battleNotFound";
     }
 
     @ExceptionHandler(PokemonNotSelected.class)

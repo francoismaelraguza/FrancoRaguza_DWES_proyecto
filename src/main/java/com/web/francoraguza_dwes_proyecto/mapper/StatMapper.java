@@ -1,8 +1,6 @@
 package com.web.francoraguza_dwes_proyecto.mapper;
 
-import com.web.francoraguza_dwes_proyecto.dto.PokemonDTO;
 import com.web.francoraguza_dwes_proyecto.dto.StatDTO;
-import com.web.francoraguza_dwes_proyecto.model.Pokemon;
 import com.web.francoraguza_dwes_proyecto.model.Stat;
 
 import java.util.List;

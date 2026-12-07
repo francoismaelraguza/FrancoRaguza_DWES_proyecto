@@ -3,7 +3,6 @@ package com.web.francoraguza_dwes_proyecto.mapper;
 import com.web.francoraguza_dwes_proyecto.dto.PokemonDTO;
 import com.web.francoraguza_dwes_proyecto.model.Pokemon;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public final class PokemonMapper {

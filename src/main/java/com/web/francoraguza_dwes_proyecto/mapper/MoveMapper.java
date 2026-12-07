@@ -1,9 +1,7 @@
 package com.web.francoraguza_dwes_proyecto.mapper;
 
 import com.web.francoraguza_dwes_proyecto.dto.MoveDTO;
-import com.web.francoraguza_dwes_proyecto.dto.StatDTO;
 import com.web.francoraguza_dwes_proyecto.model.Move;
-import com.web.francoraguza_dwes_proyecto.model.Stat;
 
 import java.util.List;
 

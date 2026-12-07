@@ -1,10 +1,5 @@
 package com.web.francoraguza_dwes_proyecto.dto;
 
-import com.web.francoraguza_dwes_proyecto.model.Move;
-import com.web.francoraguza_dwes_proyecto.model.Pokemon;
-import com.web.francoraguza_dwes_proyecto.model.Sprites;
-import com.web.francoraguza_dwes_proyecto.model.Stat;
-
 import java.util.ArrayList;
 import java.util.List;
 

@@ -1,8 +1,5 @@
 package com.web.francoraguza_dwes_proyecto.model;
 
-import tools.jackson.databind.ext.javatime.deser.LocalDateTimeDeserializer;
-
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 

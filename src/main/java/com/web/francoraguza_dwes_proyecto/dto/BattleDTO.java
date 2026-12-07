@@ -1,8 +1,6 @@
 package com.web.francoraguza_dwes_proyecto.dto;
 
 import com.web.francoraguza_dwes_proyecto.model.Estado;
-import com.web.francoraguza_dwes_proyecto.model.Move;
-import com.web.francoraguza_dwes_proyecto.model.Pokemon;
 
 import java.time.LocalDateTime;
 import java.util.List;
